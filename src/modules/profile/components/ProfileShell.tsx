@@ -1,7 +1,8 @@
 "use client"
 
 import { useState, useTransition } from "react"
-import { Plane, Plus } from "lucide-react"
+import Link from "next/link"
+import { FileText, Plane, Plus } from "lucide-react"
 import type { OwnProfile, UserRole } from "@/types/users"
 import type { LeaveType, PersonnelLeavePage } from "@/types/personnel"
 import { updateOwnProfile, changeOwnPassword } from "@/modules/profile/actions/profileActions"
@@ -128,10 +129,19 @@ export function ProfileShell({ profile, personnelId, leaves, vacationDaysUsed }:
                   <Plane className="w-4 h-4 text-gray-400 flex-shrink-0" />
                   Vacaciones y licencias
                 </h3>
-                <Button variant="secondary" size="sm" onClick={() => setRequestOpen(true)}>
-                  <Plus className="w-3.5 h-3.5" />
-                  Solicitar
-                </Button>
+                <div className="flex items-center gap-2">
+                  <Link
+                    href="/vacaciones/formulario"
+                    className="text-xs text-gray-500 hover:text-gray-900 flex items-center gap-1"
+                  >
+                    <FileText className="w-3.5 h-3.5" />
+                    Formulario en blanco
+                  </Link>
+                  <Button variant="secondary" size="sm" onClick={() => setRequestOpen(true)}>
+                    <Plus className="w-3.5 h-3.5" />
+                    Solicitar
+                  </Button>
+                </div>
               </div>
               <p className="text-sm text-gray-500 mb-4">
                 Días de vacaciones descontados hasta ahora: <span className="font-medium text-gray-900">{vacationDaysUsed}</span>
@@ -152,6 +162,15 @@ export function ProfileShell({ profile, personnelId, leaves, vacationDaysUsed }:
                         {leave.notes ? ` · ${leave.notes}` : ""}
                         {leave.status === "rejected" && leave.decisionNote ? ` · Motivo: ${leave.decisionNote}` : ""}
                       </p>
+                      {leave.type === "vacaciones" && leave.status !== "rejected" && (
+                        <Link
+                          href={`/vacaciones/formulario?leave=${leave.id}`}
+                          className="mt-1 inline-flex items-center gap-1 text-xs text-gray-500 hover:text-gray-900"
+                        >
+                          <FileText className="w-3.5 h-3.5" />
+                          Imprimir formulario
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>

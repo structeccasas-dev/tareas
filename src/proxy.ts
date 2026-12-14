@@ -43,5 +43,7 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!api|_next/static|_next/image|favicon.ico).*)"],
+  // Los archivos estáticos de /public (logos, íconos) no pasan por la sesión:
+  // si no, se redirigen a /login y no se ven (ni next/image puede leerlos).
+  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:png|jpe?g|webp|svg|gif|ico)$).*)"],
 }
