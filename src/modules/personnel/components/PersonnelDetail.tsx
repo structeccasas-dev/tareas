@@ -362,6 +362,16 @@ export function PersonnelDetail({
                     </p>
                   </button>
                   <div className="flex items-center gap-2 flex-shrink-0">
+                    {leave.type === "vacaciones" && leave.status !== "rejected" && (
+                      <Link
+                        href={`/vacaciones/formulario?leave=${leave.id}`}
+                        className="text-gray-400 hover:text-gray-900 transition-colors duration-150"
+                        aria-label="Imprimir formulario de vacaciones"
+                        title="Imprimir formulario de vacaciones"
+                      >
+                        <FileText className="w-4 h-4" />
+                      </Link>
+                    )}
                     {leave.status === "pending" && (
                       <>
                         <Button
